@@ -144,7 +144,7 @@ theorem undelimit_delimit (l rest : List Bool) :
 theorem length_delimit (l : List Bool) : (delimit l).length = 2 * l.length + 1 := by
   induction l with
   | nil => rfl
-  | cons b l ih => simp [delimit, ih]; omega
+  | cons b l ih => simp [delimit, ih, Nat.mul_succ, Nat.add_assoc]
 
 /-- Parse a sequence of self-delimiting blocks, using `fuel` to bound the number of blocks.
 
@@ -172,15 +172,27 @@ theorem length_le_length_flatten_delimit (l : List (List Bool)) :
   | cons b t ih =>
     simp only [List.map_cons, List.flatten_cons, List.length_append, List.length_cons,
       length_delimit]
-    omega
+    rw [Nat.add_comm t.length 1]
+    exact Nat.add_le_add (Nat.le_add_left _ _) ih
 
-private theorem undelimitBlocksAux_flatten_delimit (l : List (List Bool)) (fuel : ℕ)
+theorem undelimitBlocksAux_flatten_delimit (l : List (List Bool)) (fuel : ℕ)
     (hfuel : l.length ≤ fuel) : undelimitBlocksAux fuel ((l.map delimit).flatten) = some l := by
   induction l generalizing fuel with
   | nil => cases fuel <;> rfl
   | cons b t ih =>
     rw [List.length_cons] at hfuel
-    cases fuel <;> cases b <;> grind [delimit, undelimitBlocksAux, undelimit_delimit]
+    cases fuel with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ hfuel)
+    | succ fuel =>
+      rw [List.map_cons, List.flatten_cons]
+      have step := ih fuel (Nat.le_of_succ_le_succ hfuel)
+      have parse := undelimit_delimit b ((t.map delimit).flatten)
+      have unfoldStep (x : Bool) (xs : List Bool) :
+          undelimitBlocksAux (fuel + 1) (x :: xs) =
+            (undelimit (x :: xs)).bind (fun p =>
+              (undelimitBlocksAux fuel p.2).map (p.1 :: ·)) := rfl
+      cases b <;> simp only [delimit, List.cons_append, List.nil_append] at parse ⊢ <;>
+        rw [unfoldStep, parse] <;> simp [step]
 
 theorem undelimitBlocks_flatten_delimit (l : List (List Bool)) :
     undelimitBlocks ((l.map delimit).flatten) = some l :=
