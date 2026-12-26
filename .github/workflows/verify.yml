@@ -1,29 +1,17 @@
-name: Verify Lean formalization
-on: [workflow_dispatch]
+name: Palomar full mechanical preflight
+on:
+  push:
+    branches: [palomar-preflight-5bdce5f]
 permissions:
   contents: read
 jobs:
-  comparator:
-    name: Check statement against solution
-    runs-on: ubuntu-latest
-    timeout-minutes: 360
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Check Lean source requirements before builds
-        run: python3 scripts/check-lean-sources.py
-      - name: Check submission metadata
-        run: ruby scripts/validate-formalization.rb
-      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
-        with:
-          build: true
-      - name: Install bubblewrap for lake comparator's sandbox
-        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor,
-        # which `bwrap` needs for the sandbox; the runner is disposable.
-        run: |
-          sudo apt-get update -qq >/dev/null
-          sudo apt-get install -y -qq bubblewrap >/dev/null
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Run the toolchain's lake comparator
-        run: bash scripts/verify-comparator.sh
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: dgaz52/average-case-orthogonal-unitary-ti
+      commit: '5bdce5f9f38f0db458079fa8836ff9a729f76558'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: ti5bdce5f001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
