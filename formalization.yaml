@@ -1,0 +1,134 @@
+version: v0.4
+project:
+  name: Average-case orthogonal and unitary tensor isomorphism in all finite-field formats
+  description: >-
+    A single deterministic polynomial-time recognizer selects an invariant class
+    of rectangular three-tensors over finite fields. For every accepted source
+    and every target of the same format, one zero-error machine decides
+    equivalence under independent standard orthogonal or Hermitian unitary
+    transformations in polynomial expected bit time. The machine abstains on
+    rejected sources. Acceptance probability for a uniform source is at least
+    c₀/q, where the field has order q for the orthogonal action and q² for the
+    unitary action. If all dimensions are at least two and m is their median,
+    rejection probability is at most C(1 + log m)/√m. All sources below a fixed
+    median cutoff are accepted. The constants and algorithms are uniform in
+    the finite field, its presentation and all three dimensions.
+  authors:
+    - David Ganz
+  responsible_maintainers:
+    - David Ganz
+  license: Apache-2.0
+classification:
+  arxiv: [cs.CC, cs.DS, math.RA]
+  msc2020: [68Q25, 68W20, 15A69]
+sources:
+  - title: Exact Algorithms for Orthogonal and Unitary Tensor Equivalence over Finite Fields
+    type: paper
+    id: swh:1:cnt:645d24b5950a8f56d63d63630fa084f8f1572f91
+    location: 2 October 2026 manuscript, section 1.3, equation (1.3), and section 9
+    relationship: formalizes
+    note: >-
+      This manuscript states the all-format specification before completion
+      of the machine proof. The formal target allows fair coins and measures
+      the expected number of steps on each valid query.
+  - title: On the average-case complexity landscape for Tensor-Isomorphism-complete problems over finite fields
+    type: paper
+    id: arxiv:2604.00591v1
+    authors: [Tiange Li, Yinan Li, Youming Qiao, Dacheng Tao, Yingjie Wang]
+    location: Version 1, Problem 1.8
+    relationship: background
+    note: The question is numbered differently in version 2.
+  - title: Average-case tensor isomorphism over finite fields under orthogonal and unitary actions
+    type: paper
+    id: https://hexagonmath.org/2612.03146v1
+    authors: [David Ganz]
+    relationship: background
+    note: The later deterministic, higher-density results go beyond this declaration.
+related_formalizations:
+  - id: swh:1:cnt:57e3a4bc242fb1501936a47e3506097d94c6c4de
+    relationship: builds-on
+    note: The source for this module port is the Lean 4.33 development Problem18_named.lean.
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+    note: Mathlib supplies the machine model and mathematical foundations.
+  - id: https://github.com/google-deepmind/formal-conjectures/tree/7d1a8c9912747679d0093f6d1216420c33ee5ffa
+    relationship: builds-on
+    note: Bitstring encoding and polynomial-time definitions occur in both the Challenge and the proof.
+  - id: https://github.com/lax-archive/lax-submissions/tree/92ae2d6275d09b856c02d6f851755590fdcb30ed
+    relationship: builds-on
+    note: The word RAM development from submission 13 is adapted in the proof.
+  - id: https://github.com/szymtor/RAM-TM/tree/6fe5a3d94f6c2da46cc2c5ab98cd36997b130737
+    relationship: builds-on
+    note: The word RAM to Turing machine simulation uses material from submission 51.
+  - id: https://github.com/Verified-zkEVM/CompPoly/tree/ac87a1bc6e6b8665c8a70a83768b15767fd4c6d8
+    relationship: builds-on
+    note: Selected polynomial routines support the boundary recognizer.
+  - id: https://github.com/openai/ten-proofs
+    relationship: builds-on
+    note: Machine composition and individual auxiliary lemmas were adapted.
+  - id: https://github.com/vaca22/riemann-roch-function-fields
+    relationship: builds-on
+    note: Selected function field results were adapted via Lean Pool.
+  - id: https://github.com/TauCetiProject/TauCeti
+    relationship: builds-on
+    note: Constant-field degree and approximation arguments were adapted.
+  - id: https://github.com/MichaelStollBayreuth/EllipticCurves
+    relationship: builds-on
+    note: Dependent product determinant lemmas were extracted via MazurTheorem.
+  - id: https://github.com/themathqueen/monlib4
+    relationship: builds-on
+    note: The matrix algebra argument draws on monlib4 via Lean Pool.
+  - id: https://github.com/Qiuzhen-CFSG/CFSG
+    relationship: builds-on
+    note: The orthogonal basis induction was adapted to sesquilinear forms.
+  - id: https://github.com/anthropics/fermats-last-theorem
+    relationship: builds-on
+    note: A generator count was generalized from prime fields to finite fields.
+status:
+  scope: >-
+    The solution proves the October all-format theorem. The separate Challenge
+    leaves one proof open for comparison. The counts below cover the solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Mathproof.Problem18RootClosure20261004.allFormatRoot
+      file: TI/Final.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Coding agents reorganize the earlier formalization into Lean modules,
+        check statements, prepare build files and adapt proofs with compiler feedback.
+      prompting_notes: Preserve the uniform all-format theorem and its operational semantics.
+  notes: >-
+    The model designation describes this port. The earlier work was AI-assisted.
+    A complete model history of the original development is unavailable.
+fidelity:
+  divergences: >-
+    The orthogonal form is the standard dot product, including in characteristic
+    two. Other discriminant classes and characteristic-two quadratic-form
+    groups are outside the statement. The unitary involution is the q-th power.
+    The theorem specifies partial decision on a recognized source class,
+    with an arbitrary target and expected time over machine coins. No
+    deterministic comparison bound or transporter count is asserted.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    Agent review covered the statement, source correspondence, build and
+    axiom dependencies. No independent human review of this port is claimed.
+alignment:
+  namespace: Mathproof.Problem18RootClosure20261004
+  statements:
+    - source: October specification, section 1.3, equation (1.3), and section 9
+      lean: Mathproof.Problem18RootClosure20261004.allFormatRoot
+      module: TI.Final
+      status: proved
+      note: >-
+        Uniform recognition, coverage and zero-error partial decision for
+        every finite field and every positive rectangular format.
+acknowledgements: See NOTICE for third-party credits, provenance and modifications.

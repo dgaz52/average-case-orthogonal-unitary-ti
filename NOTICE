@@ -1,0 +1,155 @@
+Average-case orthogonal and unitary tensor isomorphism
+Copyright 2026 David Ganz for the original contributions.
+
+This distribution uses the Apache License, Version 2.0. See LICENSE.
+This release reorganizes the earlier Lean 4.33 development into Lean 4.36
+modules and adapts imports, declarations and proofs for that environment.
+The source block names and descriptions below refer to the earlier
+development. The statement imports Mathlib and uses the two Formal Conjectures
+sections credited in B3. The proof includes the additional adaptations
+listed below. The current Mathlib revision is pinned in lake-manifest.json.
+
+B1. Mathlib (dependency, imported; not copied)
+    https://github.com/leanprover-community/mathlib4  (v4.33.0)
+    Copyright (c) the respective Mathlib authors.
+    The RAM-to-Turing-machine compiler in B5/B6 targets Mathlib's Turing machine
+    framework:
+      Mathlib/Computability/TuringMachine.lean (and TuringMachine/Config, Tape,
+      PostTuringMachine, StackTuringMachine, ToPartrec):
+        Copyright (c) 2018, 2020 Mario Carneiro.
+      Mathlib/Computability/TuringMachine/Computable.lean (TMComputable:
+      TM2Computable, TM2ComputableInPolyTime) and Mathlib/Computability/Encoding.lean:
+        Copyright (c) 2020 Pim Spelier, Daan van Gent.
+    Lean 4 (https://github.com/leanprover/lean4, Apache-2.0) is the checker
+    and is not distributed here.
+
+B2. CompPoly
+    https://github.com/Verified-zkEVM/CompPoly
+    commit ac87a1bc6e6b8665c8a70a83768b15767fd4c6d8
+    Copyright 2025 Demerzel Solutions Ltd (t/a Nethermind); Copyright (c)
+    2025-2026 CompPoly / CompPoly Contributors; Copyright (c) 2024-2025 ArkLib
+    Contributors. Authors: Quang Dao, Gregor Mitscha-Baude, Derek Sorensen,
+    Desmond Coles, Valerii Huhnin, Juan Conejero, Chung Thai Nguyen, Salih Erdem
+    Koçak, Doran Pamukçu, Dimitris Mitsios.
+    Parts: the 45 sections CompPoly.* (original per-file headers retained),
+    and the derivative loop in Problem18CompPolyBoundaryRecognizer20260930
+    (adapted from CompPoly/Univariate/Deriv.lean, Dimitris Mitsios).
+    Modified 2026 by David Ganz: CompPoly/Univariate/Raw/Proofs.lean
+    (powBySq_eq_pow proof repaired for Lean 4.33; statement unchanged);
+    Deriv.lean code adapted into a boundary recognizer. All other CompPoly
+    sections are verbatim.
+
+B3. Formal Conjectures
+    https://github.com/google-deepmind/formal-conjectures
+    commit 7d1a8c9912747679d0093f6d1216420c33ee5ffa
+    Copyright 2026 The Formal Conjectures Authors.
+    Parts: FormalConjecturesForMathlib.Computability.BitstringEncoding and
+    .Complexity (verbatim apart from flattening; original headers retained).
+
+B5. Lax archive, submission 13, "The Word RAM"
+    https://github.com/lax-archive/lax-submissions  (word-ram/concepts, word-ram/proofs)
+    revision 92ae2d6275d09b856c02d6f851755590fdcb30ed
+    Authors: Jan Dreier; Claude Fable 5 (Anthropic). Copyright (c) the Lax13 authors.
+    Parts: Problem18RAMLax13* (namespaces Lax13, Lax13Proofs).
+    Modified 2026 by David Ganz: module paths renamed, options added,
+    Lean 4.33 compatibility edits; declarations and namespaces otherwise as upstream.
+
+B6. Lax archive, submission 51, "Computability and polynomial-time equivalence
+    of Turing machines and word RAMs"
+    https://github.com/szymtor/RAM-TM  commit 6fe5a3d94f6c2da46cc2c5ab98cd36997b130737
+    Authors: Szymon Toruńczyk; Codex 5.6. Copyright (c) the Lax51 authors.
+    Parts: Problem18RAMLax51* (namespaces Lax51, Lax51Proofs).
+    Modified 2026 by David Ganz: module paths renamed, options added,
+    Lean 4.33 compatibility edits; a checked-prefix split of the RAM-to-TM
+    simulation and a certified structural division endpoint.
+
+B7. ten-proofs (OpenAI)
+    https://github.com/openai/ten-proofs
+    Copyright (c) OpenAI.
+    Parts: Problem18TM2Composition20260930 (GapCVP.lean, TMComposition);
+    single lemmas in Problem18PresentationSize20260930, Problem18RootWordCodec20261001
+    and Problem18MonicFunctionFieldPoleBound20260930 (GapCVP.lean); and
+    Problem18BuchbergerRepresentation20260930 (MetricCodes.lean).
+    Modified 2026 by David Ganz: extraction, Lean-version transport and
+    simplifier repairs, renamed namespaces.
+
+B8. Riemann-Roch for function fields, by Guanghao Li (as pooled in Lean Pool)
+    https://github.com/vaca22/riemann-roch-function-fields
+      commit dbca5beed1da77e2ecd1eec207d0451fa57e8aa6
+    https://github.com/Vilin97/lean-pool (LeanPool/RiemannRochFunctionFields)
+      commit c157845ea295c93ebb32563b014a28575b8f4434
+    Copyright (c) 2026 Guanghao Li.
+    Parts: Problem18FunctionFieldRiemannRoch20260930 and
+    Problem18FunctionFieldPlaceEquiv20260930 (original headers retained per block).
+    Modified 2026 by David Ganz: narrow port of the needed declarations,
+    merged into two modules, divisor groups transported to intrinsic places.
+
+B9. Tau Ceti
+    https://github.com/TauCetiProject/TauCeti  commit f95596f4ee8cc6cd3e6644aaf04e7fe947364697
+    Copyright (c) 2026 The Tau Ceti contributors.
+    Parts: Problem18ConstantFieldDegree20260930 (headers retained) and the
+    residue-approximation proof in Problem18RationalPlaceDescent20260930
+    (from FieldTheory/FunctionField/Place/Basic.lean).
+    Modified 2026 by David Ganz: extraction and adaptation to a
+    Frobenius-stable valuation setting.
+
+B10. EllipticCurves, by Michael Stoll (via Vilin97/MazurTheorem)
+    https://github.com/MichaelStollBayreuth/EllipticCurves
+      commit 3f8c39c0fc4c0fd0a40e693aa2a9bbda08d9ee1f
+    https://github.com/Vilin97/MazurTheorem (EllipticCurves/Mathlib/Basic.lean)
+    Copyright (c) 2026 Michael Stoll.
+    Parts: Problem18DependentProductDeterminant20260930 (header retained).
+    Modified 2026 by David Ganz: extraction of the dependent-product
+    determinant lemmas.
+
+B11. monlib4, by Monica Omar (as pooled in Lean Pool, LeanPool/Monlib4)
+    https://github.com/themathqueen/monlib4
+    Copyright (c) 2026 Monica Omar.
+    Parts: section MatrixAlgebraInner of FiniteFieldOrthogonalUnitaryTI
+    (notice retained in place).
+    Modified 2026 by David Ganz: portions adapted.
+
+B12. CFSG formalization (BenderSuzuki, Huppert II.10.2)
+    https://github.com/Qiuzhen-CFSG/CFSG
+    Copyright (c) the Qiuzhen-CFSG/CFSG contributors.
+    Parts: the orthogonal-basis induction (hermitian_exists_anisotropic and the
+    following lemmas) in FiniteFieldOrthogonalUnitaryTI and
+    Problem18HermitianWitt20260929.
+    Modified 2026 by David Ganz: adapted to sesquilinear forms over a field
+    with an involution.
+
+B13. Fermat's Last Theorem in Lean 4 (Anthropic)
+    https://github.com/anthropics/fermats-last-theorem
+    (P2M/Sol/S_Polynomial_exists_le_card_lt_monic_irreducible_map_pairwise_isCoprime.lean)
+    Copyright 2026 Anthropic, PBC.
+    Parts: Problem18IrreducibleLower20260930.
+    Modified 2026 by David Ganz: generator-count proof generalized from
+    prime fields to all finite fields; import and simp repairs.
+
+(Removed sources. Earlier development versions used code adapted from
+ plby/lean-proofs, which has no license grant, and from two "ATLAS" projects (Meta's
+ atlas-lean and Gerald Höhn's ATLAS). All of that material was replaced on 2026-10-04 by
+ clean-room rewrites written for this release; none of it is contained in this file.
+ The modules Problem18AlternatingClassification20260930,
+ Problem18Euler{LocalSeries,FiniteSeries,ReciprocalRoots}20260930,
+ Problem18Atlas{DeterminantProduct,SquareClassCard}20261001 (names retained),
+ Problem18AnchorMetricSplit20261001, Problem18PrimaryScalarCharpolyBoundary20260930 and
+ Problem18OwnWitt20261004 are original portions.)
+
+C. NOTICE FILE ATTRIBUTIONS (Apache-2.0 section 4(d))
+
+Of the sources above, two distribute an Apache NOTICE file. Their attribution
+notices, as they pertain to this file, read:
+
+  From Lean Pool (https://github.com/Vilin97/lean-pool), relevant to B8 and B11:
+    Lean Pool
+    Copyright the Lean Pool contributors and the respective project authors.
+    Lean Pool is licensed under the Apache License, Version 2.0.
+    LeanPool/RiemannRochFunctionFields  https://github.com/vaca22/riemann-roch-function-fields
+    LeanPool/Monlib4                    https://github.com/themathqueen/monlib4
+
+  From Fermat's Last Theorem in Lean 4
+  (https://github.com/anthropics/fermats-last-theorem), relevant to B13:
+    Fermat's Last Theorem in Lean 4
+    Copyright 2026 Anthropic, PBC
+    This repository is made available under the Apache License, Version 2.0.
